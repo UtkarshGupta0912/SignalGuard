@@ -8,7 +8,7 @@ SignalGuard compares early compliance estimates in synthetic scam conversations.
 
 The browser evaluates the calibrated TF-IDF and XGBoost checkpoints. The Python service uses the original Longformer tensors with memory-mapped projections, a global classification token and local attention. It reports the raw class 1 softmax. Scores represent compliance under a synthetic scam scenario and do not establish fraud or safety. The two scores have different calibration.
 
-The 2- and 5-message classifiers use a 512-token limit. The 10-message classifier uses 1,024 tokens. The Docker build downloads and verifies the three files using SHA-256. There is no dependency on Google Drive, a desktop server or an external inference API.
+The 2- and 5-message classifiers use a 512-token limit. The 10-message classifier uses 1,024 tokens. The Docker build downloads the three files directly from the GitHub release and verifies them using SHA-256. There is no dependency on Google Drive, a desktop server or an external inference API.
 
 ## Docker
 
@@ -19,7 +19,7 @@ docker build -t signalguard .
 docker run --rm -p 127.0.0.1:7860:7860 -v signalguard-data:/data signalguard
 ```
 
-Use HTTPS in front of the container for production. Set the proxy to preserve the Host header. For a local HTTP demo, use the Python preview below.
+Use HTTPS in front of the container for production. Set the proxy to preserve the Host header. Railway uses a persistent /data volume, PORT=7860, a /health check and idle sleep. For a local HTTP demo, use the Python preview below.
 
 ## Python preview
 

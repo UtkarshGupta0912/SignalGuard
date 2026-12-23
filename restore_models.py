@@ -3,18 +3,16 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 import hashlib,json,time,shutil
 root=Path(__file__).resolve().parent
-revision='d9b7e1bfccba204d218050b7a7bb79a40db30eac'
 def checksum(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def restore(folder,expected):
     target=root/'models'/folder/'model.safetensors'
     if target.exists() and checksum(target)==expected:return
     tmp=target.with_suffix('.part')
-    sources=[f'https://huggingface.co/Utkarshg0912/signalguard-checkpoints/resolve/{revision}/{folder}/model.safetensors',
-             f'https://github.com/UtkarshGupta0912/SignalGuard/releases/download/models-v1/{folder}.safetensors']
+    source=f'https://github.com/UtkarshGupta0912/SignalGuard/releases/download/models-v1/{folder}.safetensors'
     for attempt in range(4):
         try:
-            with urlopen(Request(sources[attempt%2],headers={'User-Agent':'SignalGuard/1.0'}),timeout=180) as src,tmp.open('wb') as dst:
+            with urlopen(Request(source,headers={'User-Agent':'SignalGuard/1.0'}),timeout=180) as src,tmp.open('wb') as dst:
                 shutil.copyfileobj(src,dst,1024*1024)
             if checksum(tmp)!=expected:raise ValueError('Checksum mismatch')
             tmp.replace(target)
