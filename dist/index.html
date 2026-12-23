@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignalGuard • Conversation analyzer</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="37" height="40" viewBox="0 0 40 44"><path fill="#f15142" d="M20 1 38 8V19Q38 34 20 43Q2 34 2 19V8Z"/><path fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M8 22h6l4-10 5 18 3-8h6"/></svg>SignalGuard</div><nav><button data-tab="analyzer" class="active"><i data-i="scan"></i>Analyzer</button><button data-tab="saved"><i data-i="bookmark"></i>Saved scans</button><button data-tab="research"><i data-i="chart"></i>Research</button></nav><div class="row"><button id="theme" aria-label="Toggle dark mode"><i data-i="moon"></i></button><button id="help" class="border"><i data-i="help"></i>How it works</button><button class="border" id="logout">Sign out</button></div></div></header>
+<main class="wrap">
+<section id="analyzer">
+<div class="hero"><canvas></canvas><div><h1>Conversation analyzer</h1><p>Detect early signs of scam risk as a conversation unfolds.</p></div></div>
+<div class="tools"><div class="row"><div class="selector"><i data-i="layers"></i><select aria-label="Choose sample conversation" id="samples"></select><i data-i="down"></i></div><button id="replay"><i data-i="play"></i>Replay</button></div><div class="row"><button id="importChat" class="border"><i data-i="upload"></i>Import chat</button><button id="newChat" class="primary"><i data-i="plus"></i>New chat</button></div></div>
+<div class="grid">
+<article class="chat"><div class="heading"><h2><i data-i="chat"></i>Conversation <small id="count"></small></h2><button id="edit" title="Edit transcript" aria-label="Edit transcript"><i data-i="edit"></i></button></div>
+<div id="messages" tabindex="0"></div>
+<form id="composer"><div class="selector"><select id="speaker" aria-label="Message sender"><option>Sender</option><option>Recipient</option></select><i data-i="down"></i></div><input id="message" placeholder="Type a message…" maxlength="3000" required aria-label="Message"><button class="primary" aria-label="Add message"><i data-i="send"></i></button></form>
+</article>
+<article class="risk"><div class="heading"><h2><i data-i="pulse"></i>Risk assessment</h2><span id="state"></span></div>
+<div id="result" aria-live="polite"></div><div class="timeline"><div class="between"><h3>Risk progression</h3><button id="info" aria-label="About checkpoints"><i data-i="info"></i></button></div><div id="plot"></div></div>
+<div class="actions"><button class="border" id="save"><i data-i="bookmark"></i>Save scan</button><button class="border" id="report"><i data-i="download"></i>Export report</button></div></article></div>
+<article class="details"><h2><i data-i="flag"></i>Warning signs</h2><p>Highlighted phrases follow separate rules. They don’t explain the model’s score.</p><div id="flags"></div></article>
+</section>
+<section hidden id="saved"></section><section hidden id="research"></section>
+<footer><span><i data-i="lock"></i> Longformer processes up to 10 messages on the server. Use anonymized chats.</span><span>Research prototype • Trained on synthetic COVA-X conversations</span></footer>
+</main>
+<dialog><div class="between"><h2 id="title"></h2><button id="closeDialog" aria-label="Close">✕</button></div><div id="content"></div></dialog>
+<script src="model.js"></script><script src="app.js"></script></body></html>
+

@@ -1,0 +1,25 @@
+﻿name: Publish verified model files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 restore_models.py
+      - name: Attach model files to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release view models-v1 >/dev/null 2>&1 || gh release create models-v1 --target "$GITHUB_SHA" --title "Longformer classifiers" --notes "Verified 2, 5 and 10 message model weights. See checksums.json."
+          for folder in longformer_2msg_full longformer_5msg_best longformer_10msg_best; do
+            cp "models/$folder/model.safetensors" "$folder.safetensors"
+            gh release upload models-v1 "$folder.safetensors" --clobber
+          done
